@@ -1,1 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember & Oak Cafe | Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FDFBF7;
+            --text-color: #2C241B;
+            --accent-color: #B85C38; /* Warm Terracotta */
+            --secondary-color: #5C6B54; /* Muted Sage */
+            --light-border: #E5DED5;
+            --card-bg: #FFFFFF;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--light-border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(135deg, #2C241B 0%, #5C3A21 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #FDFBF7;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        /* --- Menu Container --- */
+        .menu-container {
+            max-width: 900px;
+            margin: -4rem auto 4rem;
+            background: var(--card-bg);
+            padding: 4rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(44, 36, 27, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .category {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .divider {
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            margin: 0 auto 2rem;
+        }
+
+        /* --- Menu Items --- */
+        .menu-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--light-border);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.3rem;
+        }
+
+        .item-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .item-dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted #ccc;
+            margin: 0 15px;
+            position: relative;
+            top: -4px;
+        }
+
+        .item-price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            vertical-align: middle;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #2C241B;
+            color: #FDFBF7;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .menu-container { 
+                margin: -2rem 1rem 2rem; 
+                padding: 2rem 1.5rem; 
+            }
+            nav ul { gap: 1rem; }
+            .item-header { flex-wrap: wrap; }
+            .item-dots { display: none; }
+            .item-price { width: 100%; text-align: left; margin-top: -5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <a href="#" class="logo">Ember & Oak</a>
+        <nav>
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#visit">Visit Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Our Menu</h1>
+        <p>Artisan roasted coffees, organic teas, and freshly baked goods crafted with love in the heart of the city.</p>
+    </section>
+
+    <!-- Main Menu Content -->
+    <main class="menu-container" id="menu">
+        
+        <!-- Winter Specials -->
+        <section class="category">
+            <h2 class="category-title">Winter Seasonal Specials</h2>
+            <p class="category-subtitle">Available December through February</p>
+            <div class="divider"></div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Peppermint Mocha <span class="badge">Seasonal</span></span>
+                    <span class="item-dots"></span>
+                    <span class="item-price">$5.50</span>
+                </div>
+                <p class="item-desc">Espresso, steamed milk, rich dark chocolate, and a hint of cool peppermint.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Gingerbread Oat Latte</span>
+                    <span class="item-dots"></span>
+                    <span class="item-price">$6.00</span>
+                </div>
+                <p class="item-desc">Warm spices of ginger and molasses blended with creamy oat milk and espresso.</p>
+            </div>
+        </section>
+
+        <!-- Espresso & Coffee -->
+        <section class="category">
+            <h2 class="category-title">Espresso & Coffee</h2>
+            <p class="category-subtitle">Locally roasted by our partners at High altitude Beans</p>
+            <div class="divider"></div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Classic Espresso</span>
+                    <span class="item-dots"></span>
+                    <span class="item-price">$3.00</span>
+                </div>
+                <p class="item-desc">A rich, full-bodied shot with a perfect crema.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Flat White</span>
+                    <span class="item-dots"></span>
+                    <span class="item-price">$4.50</span>
+                </div>
+                <p class="item-desc">Velvety microfoam poured over a double ristretto shot.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Pour Over (V60)</span>
+                    <span class="item-dots"></span>
+                    <span class="item-price">$5.00</span>
+                </div>
+                <p class="item-desc">Ask your barista about our rotating single-origin beans.</p>
+            </div>
+        </section>
+
+        <!-- Fresh Bakes -->
+        <section class="category">
+            <h2 class="category-title">Fresh Bakes & Pastries</h2>
+            <p class="category-subtitle">Baked in-house every morning</p>
+            <div class="divider"></div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Almond Croissant</span>
+                    <span class="item-dots"></span>
+                    <span class="item-price">$4.25</span>
+                </div>
+                <p class="item-desc">Buttery, flaky pastry filled with almond frangipane and toasted flakes.</p>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Cardamom Morning Bun</span>
+                    <span class="item-dots"></span>
+                    <span class="item-price">$4.50</span>
+                </div>
+                <p class="item-desc">Croissant dough rolled with citrus sugar and aromatic cardamom.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="visit">
+        <h3>Ember & Oak Cafe</h3>
+        <p>123 Roastery Lane, Coffee District</p>
+        <p>Mon - Fri: 7:00 AM - 6:00 PM | Sat - Sun: 8:00 AM - 5:00 PM</p>
+        <p style="margin-top: 1.5rem; font-size: 0.8rem; opacity: 0.5;">&copy; 2026 Ember & Oak Cafe. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
